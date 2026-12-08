@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SM Billing</title><link rel="stylesheet" href="/styles.css?v=inline-filters-1"></head>
+<body>
+<div id="login" class="login hidden"><form id="loginForm" class="card login-card"><div class="brand-mark">SM</div><h1>SM ENTERPRISES</h1><p>Enter owner password</p><label>Password<input id="loginPassword" placeholder="Owner password likhein" type="password" autocomplete="current-password" required></label><button class="primary">Unlock</button><p id="loginError" class="error"></p></form></div>
+<div id="app" class="app hidden">
+  <aside class="sidebar"><div class="brand"><div class="brand-mark">SM</div><div><b>SM ENTERPRISES</b><small>Billing & Shop Manager</small></div></div><nav id="nav">
+    <button data-page="dashboard" class="active"><span>⌂</span> Dashboard</button><button data-page="bill"><span>＋</span> New Bill</button><button data-page="bills"><span>▤</span> All Bills</button><button data-page="quotations"><span>▧</span> Quotations</button><button data-page="customers"><span>♙</span> Customers</button><button data-page="items"><span>▱</span> Items</button><button data-page="payments"><span>₹</span> Payments</button><button data-page="reports"><span>▥</span> Reports</button><button data-page="settings"><span>⚙</span> Settings</button>
+  </nav><div class="sidebar-foot"><span class="dot"></span> Local & private</div></aside>
+  <main><header><button id="menuBtn" class="icon-btn">☰</button><div><h1 id="pageTitle">Dashboard</h1><p id="today"></p></div><button id="quickBill" class="primary">＋ New Bill</button></header><div id="notice" class="notice hidden"></div><section id="content"></section></main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-btn">×</button></div><div id="modalBody"></div></div></div>
+<script src="/app.js?v=inline-filters-1"></script></body></html>

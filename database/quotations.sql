@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS quotations (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  enquiry_no VARCHAR(50) UNIQUE,
+  quotation_date DATE NOT NULL,
+  customer_id BIGINT UNSIGNED NULL,
+  customer_name VARCHAR(180) NOT NULL,
+  customer_address TEXT NOT NULL,
+  customer_phone VARCHAR(30) NOT NULL DEFAULT '',
+  customer_gstin VARCHAR(20) NOT NULL DEFAULT '',
+  customer_state VARCHAR(80) NOT NULL,
+  subtotal DECIMAL(15,2) NOT NULL,
+  gst_percent DECIMAL(5,2) NOT NULL,
+  gst_amount DECIMAL(15,2) NOT NULL,
+  cgst_amount DECIMAL(15,2) NOT NULL,
+  sgst_amount DECIMAL(15,2) NOT NULL,
+  igst_amount DECIMAL(15,2) NOT NULL,
+  grand_total DECIMAL(15,2) NOT NULL,
+  amount_words VARCHAR(500) NOT NULL,
+  notes TEXT NOT NULL,
+  status ENUM('Open','Cancelled') NOT NULL DEFAULT 'Open',
+  revision INT UNSIGNED NOT NULL DEFAULT 1,
+  request_id CHAR(36) UNIQUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_quotation_date (quotation_date),
+  INDEX idx_quotation_customer (customer_name)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS quotation_items (
+  quotation_id BIGINT UNSIGNED NOT NULL,
+  line_no INT UNSIGNED NOT NULL,
+  item_id BIGINT UNSIGNED NULL,
+  description VARCHAR(500) NOT NULL,
+  hsn_sac VARCHAR(20) NOT NULL DEFAULT '',
+  qty DECIMAL(15,3) NOT NULL,
+  unit VARCHAR(20) NOT NULL,
+  rate DECIMAL(15,2) NOT NULL,
+  amount DECIMAL(15,2) NOT NULL,
+  PRIMARY KEY (quotation_id,line_no),
+  CONSTRAINT fk_quotation_items FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

@@ -1,0 +1,72 @@
+:root{
+  font-family:Arial,"Segoe UI",sans-serif;color:#081b48;background:#e5e9ef;
+  --invoice-letter-gap:0.025;
+  --invoice-word-gap:0.045;
+}
+*{box-sizing:border-box}
+body{margin:0}
+.print-tools{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;flex-wrap:wrap;
+  gap:12px;padding:10px 18px;background:#fff;box-shadow:0 2px 12px #00143b24;
+}
+.print-tools button{
+  border:0;border-radius:7px;padding:10px 18px;background:#ffc400;color:#061a47;
+  font-weight:800;cursor:pointer;
+}
+.print-tools button:disabled{opacity:.55;cursor:wait}
+.print-tools a{color:#061a47;font-size:14px;font-weight:700}
+.print-tools span{color:#596276;font-size:13px}
+.page{
+  position:relative;container-type:inline-size;width:min(210mm,calc(100vw - 20px));
+  aspect-ratio:1055/1491;margin:9mm auto;background:#fff;box-shadow:0 4px 22px #00143b36;
+}
+.reference-page img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.artwork-slice{position:absolute;left:0;width:100%;overflow:hidden}
+.quotation-grid{position:absolute;left:0;width:100%;display:block;overflow:visible}
+/* Trace the coloured footer below the terms and signature in the reference image. */
+.quotation-footer{
+  clip-path:polygon(0 25%,5.6% 33%,11.2% 41%,16.8% 49%,22.3% 56%,28% 61%,33.5% 65%,39.1% 68%,44.6% 66%,50.2% 63%,55.8% 55%,61.4% 49%,67% 44%,72.5% 38%,78.1% 31%,83.7% 26%,89.3% 18%,94.9% 10%,100% 2%,100% 100%,0 100%);
+}
+.quotation-summary-art{clip-path:polygon(0 0,100% 0,100% 90%,82% 96%,60% 100%,0 100%)}
+.settlement-fields{position:absolute;inset:0;pointer-events:none}
+.field{
+  position:absolute;display:grid;align-content:center;white-space:nowrap;
+  font-family:"Arial Narrow","Roboto Condensed","Arial",sans-serif;
+  font-weight:700;line-height:1;color:#071a43;
+  font-variant-numeric:lining-nums tabular-nums;
+  letter-spacing:calc(var(--invoice-letter-gap) * 1em);
+  word-spacing:calc(var(--invoice-word-gap) * 1em);
+  /* The printed labels in the artwork have thicker stems than the local bold face. */
+  -webkit-text-stroke:0.045em currentColor;
+  paint-order:stroke fill;
+}
+.field[data-field="grand-total"],.field[data-field="balance"]{-webkit-text-stroke-width:0.06em}
+.field .dotted-letter{position:relative;display:inline-block}
+.dotted-letter-text{opacity:0}
+.dotted-letter::before{content:"ı" / "";position:absolute;inset:0;text-align:left}
+.dotted-letter::after{
+  content:"";
+  position:absolute;
+  left:var(--i-dot-center,.13em);
+  top:var(--i-dot-top,.07em);
+  width:0;height:0;
+  border:0.065em solid currentColor;
+  border-radius:.015em;
+  transform:translateX(-50%);
+}
+.page-number{color:white;font-weight:bold;-webkit-text-stroke-width:0}
+.cancelled{color:#aa1725;opacity:.55;font-weight:900;transform:rotate(-17deg)}
+.estimate-title{background:#ffc400;font-weight:900}
+.shop-tax{background:#081b48;color:white;font-weight:700}
+.tax-label{background:#fff;font-weight:700}
+.print-error{margin:40px;padding:25px;background:white;color:#a00}
+@page{size:A4 portrait;margin:0}
+@media print{
+  :root{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .print-tools{display:none}
+  .page{
+    width:210mm;height:297mm;margin:0;box-shadow:none;
+    break-inside:avoid;break-after:page;
+  }
+  .page:last-child{break-after:auto}
+}

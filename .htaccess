@@ -1,0 +1,2 @@
+# SM Billing runs through its loopback Node server. Keep its data files out of XAMPP's document root.
+Require all denied
